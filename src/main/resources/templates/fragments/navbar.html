@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<nav th:fragment="navbar" class="navbar navbar-expand navbar-light navbar-custom">
+    <div class="container-fluid">
+        <!-- Título del Sistema -->
+        <span class="navbar-brand fw-semibold text-primary">
+            <i class="bi bi-box-seam-fill me-2"></i>Tech Solutions Integrated S.A.C.
+        </span>
+
+        <!-- Información de Usuario y Logout -->
+        <div class="collapse navbar-collapse justify-content-end" id="navbarContent">
+            <ul class="navbar-nav align-items-center">
+                <li class="nav-item me-3 d-flex align-items-center">
+                    <span class="me-2 text-muted small d-none d-md-inline" th:text="${session.usuarioLogueado.nombreCompleto}">Nombre de Usuario</span>
+                    <span class="badge bg-primary-light" th:text="${session.usuarioLogueado.rol}">ADMIN</span>
+                </li>
+                <li class="nav-item">
+                    <a class="btn btn-outline-danger btn-sm d-flex align-items-center" th:href="@{/logout}">
+                        <i class="bi bi-box-arrow-right me-1"></i>Cerrar Sesión
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+</html>

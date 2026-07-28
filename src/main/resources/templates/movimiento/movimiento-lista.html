@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Movimientos - Tech Solutions S.A.C.</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" th:href="@{/css/custom.css}">
+</head>
+<body>
+    <div class="wrapper">
+        <div th:replace="~{fragments/menu :: menu('movimientos')}"></div>
+
+        <div id="content">
+            <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+            <div class="container-fluid mt-4">
+                <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap">
+                    <div>
+                        <h3 class="fw-bold m-0 text-dark">Movimientos de Inventario</h3>
+                        <p class="text-muted m-0 small">Historial de entradas, salidas y ajustes de stock</p>
+                    </div>
+                    <div>
+                        <a th:href="@{/movimientos/nuevo}" class="btn btn-primary fw-semibold shadow-sm d-flex align-items-center">
+                            <i class="bi bi-arrow-left-right me-2"></i>Registrar Operación
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card border-0 shadow-sm p-4">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle m-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Producto</th>
+                                    <th>Tipo</th>
+                                    <th class="text-center">Cantidad</th>
+                                    <th>Proveedor</th>
+                                    <th>Motivo</th>
+                                    <th>Operador</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="m : ${movimientos}">
+                                    <td class="small" th:text="${m.fecha}">01/01/2026 12:00</td>
+                                    <td class="fw-bold text-dark">
+                                        <span th:text="${m.productoNombre}">Nombre Prod</span><br>
+                                        <span class="text-muted small" th:text="${m.productoCodigo}">PROD01</span>
+                                    </td>
+                                    <td>
+                                        <span th:if="${m.tipoMovimiento == 'ENTRADA'}" class="badge bg-success">
+                                            <i class="bi bi-box-arrow-in-down me-1"></i>ENTRADA
+                                        </span>
+                                        <span th:if="${m.tipoMovimiento == 'SALIDA'}" class="badge bg-danger">
+                                            <i class="bi bi-box-arrow-up me-1"></i>SALIDA
+                                        </span>
+                                        <span th:if="${m.tipoMovimiento == 'AJUSTE'}" class="badge bg-primary">
+                                            <i class="bi bi-sliders me-1"></i>AJUSTE
+                                        </span>
+                                    </td>
+                                    <td class="text-center fw-bold" th:text="${m.cantidad}">5</td>
+                                    <td class="small" th:text="${m.proveedorNombre != null ? m.proveedorNombre : 'N/A (Ajuste/Salida)'}">Tech Dist</td>
+                                    <td class="small" th:text="${m.motivo}">Ingreso de stock inicial</td>
+                                    <td class="small fw-semibold text-muted" th:text="${m.usuarioNombre != null ? m.usuarioNombre : 'Sistema'}">Administrador</td>
+                                </tr>
+                                <tr th:if="${#lists.isEmpty(movimientos)}">
+                                    <td colspan="7" class="text-center py-4 text-muted">
+                                        <i class="bi bi-info-circle me-2"></i>No se encontraron movimientos de inventario registrados.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <th:block th:replace="~{fragments/scripts :: scripts}"></th:block>
+</body>
+</html>

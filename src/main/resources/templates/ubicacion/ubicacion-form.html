@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Formulario Ubicación - Tech Solutions S.A.C.</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" th:href="@{/css/custom.css}">
+</head>
+<body>
+    <div class="wrapper">
+        <div th:replace="~{fragments/menu :: menu('ubicaciones')}"></div>
+
+        <div id="content">
+            <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+            <div class="container-fluid mt-4">
+                <div class="row justify-content-center">
+                    <div class="col-md-8 col-lg-6">
+                        <div class="card border-0 shadow-sm p-4">
+                            <h4 class="fw-bold mb-4 text-dark" th:text="${ubicacion.idUbicacion != null} ? 'Editar Ubicación' : 'Nueva Ubicación'">Nueva Ubicación</h4>
+
+                            <form th:action="@{/ubicaciones/guardar}" th:method="POST" th:object="${ubicacion}" novalidate>
+                                <input type="hidden" th:field="*{idUbicacion}">
+
+                                <div class="mb-3">
+                                    <label for="zona" class="form-label small fw-semibold text-muted">Zona o Área</label>
+                                    <input type="text" 
+                                           id="zona" 
+                                           th:field="*{zona}" 
+                                           class="form-control" 
+                                           th:classappend="${#fields.hasErrors('zona')} ? 'is-invalid' : ''"
+                                           placeholder="Ejemplo: Zona A" 
+                                           required>
+                                    <div class="invalid-feedback" th:if="${#fields.hasErrors('zona')}" th:errors="*{zona}">
+                                        Zona obligatoria
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="estante" class="form-label small fw-semibold text-muted">Estante físico</label>
+                                    <input type="text" 
+                                           id="estante" 
+                                           th:field="*{estante}" 
+                                           class="form-control" 
+                                           th:classappend="${#fields.hasErrors('estante')} ? 'is-invalid' : ''"
+                                           placeholder="Ejemplo: Estante 01" 
+                                           required>
+                                    <div class="invalid-feedback" th:if="${#fields.hasErrors('estante')}" th:errors="*{estante}">
+                                        Estante obligatorio
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="nivel" class="form-label small fw-semibold text-muted">Nivel / Fila / Altura</label>
+                                    <input type="text" 
+                                           id="nivel" 
+                                           th:field="*{nivel}" 
+                                           class="form-control" 
+                                           th:classappend="${#fields.hasErrors('nivel')} ? 'is-invalid' : ''"
+                                           placeholder="Ejemplo: Nivel 03" 
+                                           required>
+                                    <div class="invalid-feedback" th:if="${#fields.hasErrors('nivel')}" th:errors="*{nivel}">
+                                        Nivel obligatorio
+                                    </div>
+                                </div>
+
+                                <div class="d-flex justify-content-end mt-4">
+                                    <a th:href="@{/ubicaciones}" class="btn btn-outline-secondary me-2">Cancelar</a>
+                                    <button type="submit" class="btn btn-primary fw-semibold">
+                                        <i class="bi bi-save me-1"></i>Guardar Ubicación
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <th:block th:replace="~{fragments/scripts :: scripts}"></th:block>
+</body>
+</html>

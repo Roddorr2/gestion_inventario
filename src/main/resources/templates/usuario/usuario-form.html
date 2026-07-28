@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Formulario Usuario - Tech Solutions S.A.C.</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" th:href="@{/css/custom.css}">
+</head>
+<body>
+    <div class="wrapper">
+        <div th:replace="~{fragments/menu :: menu('usuarios')}"></div>
+
+        <div id="content">
+            <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+            <div class="container-fluid mt-4">
+                <div class="row justify-content-center">
+                    <div class="col-md-8 col-lg-6">
+                        <div class="card border-0 shadow-sm p-4">
+                            <h4 class="fw-bold mb-4 text-dark" th:text="${usuario.idUsuario != null} ? 'Editar Usuario' : 'Nuevo Usuario'">Nuevo Usuario</h4>
+
+                            <form th:action="@{/usuarios/guardar}" th:method="POST" th:object="${usuario}" novalidate>
+                                <input type="hidden" th:field="*{idUsuario}">
+
+                                <div class="mb-3">
+                                    <label for="nombreCompleto" class="form-label small fw-semibold text-muted">Nombre Completo</label>
+                                    <input type="text" 
+                                           id="nombreCompleto" 
+                                           th:field="*{nombreCompleto}" 
+                                           class="form-control" 
+                                           th:classappend="${#fields.hasErrors('nombreCompleto')} ? 'is-invalid' : ''"
+                                           placeholder="Nombre y Apellidos" 
+                                           required>
+                                    <div class="invalid-feedback" th:if="${#fields.hasErrors('nombreCompleto')}" th:errors="*{nombreCompleto}">
+                                        Nombre obligatorio
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="username" class="form-label small fw-semibold text-muted">Nombre de Usuario</label>
+                                    <input type="text" 
+                                           id="username" 
+                                           th:field="*{username}" 
+                                           class="form-control" 
+                                           th:classappend="${#fields.hasErrors('username')} ? 'is-invalid' : ''"
+                                           placeholder="Identificador de ingreso" 
+                                           required>
+                                    <div class="invalid-feedback" th:if="${#fields.hasErrors('username')}" th:errors="*{username}">
+                                        El usuario debe tener entre 4 y 50 caracteres
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="password" class="form-label small fw-semibold text-muted">Contraseña</label>
+                                    <input type="password" 
+                                           id="password" 
+                                           th:field="*{password}" 
+                                           class="form-control" 
+                                           th:classappend="${#fields.hasErrors('password')} ? 'is-invalid' : ''"
+                                           placeholder="Mínimo 6 caracteres" 
+                                           required>
+                                    <div class="invalid-feedback" th:if="${#fields.hasErrors('password')}" th:errors="*{password}">
+                                        La contraseña debe tener al menos 6 caracteres
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="rol" class="form-label small fw-semibold text-muted">Rol Asignado</label>
+                                    <select id="rol" 
+                                            th:field="*{rol}" 
+                                            class="form-select"
+                                            th:classappend="${#fields.hasErrors('rol')} ? 'is-invalid' : ''">
+                                        <option value="">Seleccione un rol</option>
+                                        <option value="ADMIN">Administrador (ADMIN)</option>
+                                        <option value="OPERADOR">Operador (OPERADOR)</option>
+                                    </select>
+                                    <div class="invalid-feedback" th:if="${#fields.hasErrors('rol')}" th:errors="*{rol}">
+                                        Rol obligatorio
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <div class="form-check form-switch mt-3">
+                                        <input class="form-check-input" type="checkbox" id="activo" th:field="*{activo}">
+                                        <label class="form-check-label small fw-semibold text-muted" for="activo">Cuenta Activa</label>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex justify-content-end mt-4">
+                                    <a th:href="@{/usuarios}" class="btn btn-outline-secondary me-2">Cancelar</a>
+                                    <button type="submit" class="btn btn-primary fw-semibold">
+                                        <i class="bi bi-save me-1"></i>Guardar Usuario
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <th:block th:replace="~{fragments/scripts :: scripts}"></th:block>
+</body>
+</html>

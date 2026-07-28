@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Conteos Físicos - Tech Solutions S.A.C.</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" th:href="@{/css/custom.css}">
+</head>
+<body>
+    <div class="wrapper">
+        <div th:replace="~{fragments/menu :: menu('conteos')}"></div>
+
+        <div id="content">
+            <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+            <div class="container-fluid mt-4">
+                <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap">
+                    <div>
+                        <h3 class="fw-bold m-0 text-dark">Auditoría de Conteos Físicos</h3>
+                        <p class="text-muted m-0 small">Reconciliación y control de discrepancias de inventario</p>
+                    </div>
+                    <div>
+                        <a th:href="@{/conteos/nuevo}" class="btn btn-primary fw-semibold shadow-sm d-flex align-items-center">
+                            <i class="bi bi-clipboard-check me-2"></i>Registrar Conteo Físico
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card border-0 shadow-sm p-4">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle m-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Fecha de Auditoría</th>
+                                    <th>Producto</th>
+                                    <th class="text-center">Cant. Contada (Física)</th>
+                                    <th class="text-center">Cant. Sistema (Teórica)</th>
+                                    <th class="text-center">Diferencia</th>
+                                    <th>Auditor</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="c : ${conteos}">
+                                    <td class="small" th:text="${c.fecha}">01/01/2026 12:00</td>
+                                    <td class="fw-bold text-dark">
+                                        <span th:text="${c.productoNombre}">Producto</span><br>
+                                        <span class="text-muted small" th:text="${c.productoCodigo}">PROD01</span>
+                                    </td>
+                                    <td class="text-center fw-bold" th:text="${c.cantidadContada}">10</td>
+                                    <td class="text-center text-muted" th:text="${c.cantidadSistema}">8</td>
+                                    <td class="text-center">
+                                        <span th:if="${c.diferencia == 0}" class="badge bg-success">
+                                            <i class="bi bi-check-circle me-1"></i>Sin Discrepancia
+                                        </span>
+                                        <span th:if="${c.diferencia > 0}" class="badge bg-warning text-dark" th:text="${'+' + c.diferencia + ' Sobrante'}">
+                                            +2 Sobrante
+                                        </span>
+                                        <span th:if="${c.diferencia < 0}" class="badge bg-danger" th:text="${c.diferencia + ' Faltante'}">
+                                            -2 Faltante
+                                        </span>
+                                    </td>
+                                    <td class="small fw-semibold text-muted" th:text="${c.usuarioNombreCompleto}">Administrador</td>
+                                </tr>
+                                <tr th:if="${#lists.isEmpty(conteos)}">
+                                    <td colspan="6" class="text-center py-4 text-muted">
+                                        <i class="bi bi-info-circle me-2"></i>No se han realizado conteos físicos de auditoría.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <th:block th:replace="~{fragments/scripts :: scripts}"></th:block>
+</body>
+</html>

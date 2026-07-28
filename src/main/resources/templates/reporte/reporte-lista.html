@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Reportes - Tech Solutions S.A.C.</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" th:href="@{/css/custom.css}">
+</head>
+<body>
+    <div class="wrapper">
+        <div th:replace="~{fragments/menu :: menu('reportes')}"></div>
+
+        <div id="content">
+            <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+            <div class="container-fluid mt-4">
+                
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="card border-0 shadow-sm p-4">
+                            <h4 class="fw-bold text-dark mb-4"><i class="bi bi-file-earmark-bar-graph text-primary me-2"></i>Generación de Reportes de Inventario</h4>
+                            
+                            <div class="row g-3">
+                                <!-- Reporte Stock Crítico -->
+                                <div class="col-md-6">
+                                    <div class="p-4 border rounded-3 bg-light h-100 d-flex flex-column justify-content-between">
+                                        <div>
+                                            <h5 class="fw-bold text-dark"><i class="bi bi-exclamation-triangle-fill text-danger me-2"></i>Stock Crítico</h5>
+                                            <p class="text-muted small">Genera una lista de todos los productos que se encuentran con stock actual por debajo del stock mínimo de seguridad.</p>
+                                        </div>
+                                        <form th:action="@{/reportes/generar}" method="POST">
+                                            <input type="hidden" name="tipo" value="STOCK_MINIMO">
+                                            <button type="submit" class="btn btn-danger w-100 fw-semibold">
+                                                <i class="bi bi-play-fill me-1"></i>Generar Reporte de Alertas
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+
+                                <!-- Reporte Valorización -->
+                                <div class="col-md-6">
+                                    <div class="p-4 border rounded-3 bg-light h-100 d-flex flex-column justify-content-between">
+                                        <div>
+                                            <h5 class="fw-bold text-dark"><i class="bi bi-currency-dollar text-success me-2"></i>Valorización de Almacén</h5>
+                                            <p class="text-muted small">Genera el listado completo de productos valorizado al costo unitario, calculando el valor total de los activos en inventario.</p>
+                                        </div>
+                                        <form th:action="@{/reportes/generar}" method="POST">
+                                            <input type="hidden" name="tipo" value="VALORIZACION">
+                                            <button type="submit" class="btn btn-success w-100 fw-semibold text-white">
+                                                <i class="bi bi-play-fill me-1"></i>Generar Reporte Financiero
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Historial de Reportes Generados -->
+                <div class="card border-0 shadow-sm p-4">
+                    <h5 class="fw-bold mb-3 text-dark">Historial de Reportes Solicitados</h5>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle m-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>ID Reporte</th>
+                                    <th>Tipo de Reporte</th>
+                                    <th>Fecha y Hora de Generación</th>
+                                    <th>Generado Por</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="r : ${reportes}">
+                                    <td class="fw-semibold text-muted" th:text="${r.idReporte}">1</td>
+                                    <td>
+                                        <span th:if="${r.tipo == 'STOCK_MINIMO'}" class="badge bg-danger">STOCK CRÍTICO</span>
+                                        <span th:if="${r.tipo == 'VALORIZACION'}" class="badge bg-success">VALORIZACIÓN</span>
+                                    </td>
+                                    <td class="small" th:text="${r.fechaGeneracion}">01/01/2026 12:00</td>
+                                    <td class="small fw-semibold text-muted" th:text="${r.usuarioNombreCompleto}">Auditor</td>
+                                </tr>
+                                <tr th:if="${#lists.isEmpty(reportes)}">
+                                    <td colspan="4" class="text-center py-4 text-muted">
+                                        <i class="bi bi-info-circle me-2"></i>No hay reportes registrados en el historial.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <th:block th:replace="~{fragments/scripts :: scripts}"></th:block>
+</body>
+</html>

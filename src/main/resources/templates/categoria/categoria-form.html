@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Formulario Categoría - Tech Solutions S.A.C.</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" th:href="@{/css/custom.css}">
+</head>
+<body>
+    <div class="wrapper">
+        <div th:replace="~{fragments/menu :: menu('categorias')}"></div>
+
+        <div id="content">
+            <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+            <div class="container-fluid mt-4">
+                <div class="row justify-content-center">
+                    <div class="col-md-8 col-lg-6">
+                        <div class="card border-0 shadow-sm p-4">
+                            <h4 class="fw-bold mb-4 text-dark" th:text="${categoria.idCategoria != null} ? 'Editar Categoría' : 'Nueva Categoría'">Nueva Categoría</h4>
+
+                            <form th:action="@{/categorias/guardar}" th:method="POST" th:object="${categoria}" novalidate>
+                                <!-- Campo oculto ID si es edición -->
+                                <input type="hidden" th:field="*{idCategoria}">
+
+                                <div class="mb-3">
+                                    <label for="nombre" class="form-label small fw-semibold text-muted">Nombre de la Categoría</label>
+                                    <input type="text" 
+                                           id="nombre" 
+                                           th:field="*{nombre}" 
+                                           class="form-control" 
+                                           th:classappend="${#fields.hasErrors('nombre')} ? 'is-invalid' : ''"
+                                           placeholder="Ingrese el nombre" 
+                                           required>
+                                    <div class="invalid-feedback" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}">
+                                        Nombre obligatorio
+                                    </div>
+                                </div>
+
+                                <div class="d-flex justify-content-end mt-4">
+                                    <a th:href="@{/categorias}" class="btn btn-outline-secondary me-2">Cancelar</a>
+                                    <button type="submit" class="btn btn-primary fw-semibold">
+                                        <i class="bi bi-save me-1"></i>Guardar Categoría
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <th:block th:replace="~{fragments/scripts :: scripts}"></th:block>
+</body>
+</html>

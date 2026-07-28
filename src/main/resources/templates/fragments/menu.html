@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<div th:fragment="menu(activePage)" id="sidebar">
+    <div class="sidebar-header d-flex align-items-center">
+        <h5 class="m-0 text-white fw-bold d-flex align-items-center">
+            <img th:src="@{/img/logo-techsi.png}" alt="Logo" class="me-2" style="max-height: 25px; width: auto;"> Tech Solutions
+        </h5>
+    </div>
+
+    <ul class="list-unstyled components">
+        <li th:classappend="${activePage == 'dashboard' ? 'active' : ''}">
+            <a th:href="@{/index}">
+                <i class="bi bi-speedometer2"></i>Dashboard
+            </a>
+        </li>
+        <li th:classappend="${activePage == 'productos' ? 'active' : ''}">
+            <a th:href="@{/productos}">
+                <i class="bi bi-box"></i>Productos
+            </a>
+        </li>
+        <li th:classappend="${activePage == 'categorias' ? 'active' : ''}">
+            <a th:href="@{/categorias}">
+                <i class="bi bi-tags"></i>Categorías
+            </a>
+        </li>
+        <li th:classappend="${activePage == 'proveedores' ? 'active' : ''}">
+            <a th:href="@{/proveedores}">
+                <i class="bi bi-truck"></i>Proveedores
+            </a>
+        </li>
+        <li th:classappend="${activePage == 'ubicaciones' ? 'active' : ''}">
+            <a th:href="@{/ubicaciones}">
+                <i class="bi bi-geo-alt"></i>Ubicaciones
+            </a>
+        </li>
+        <li th:classappend="${activePage == 'movimientos' ? 'active' : ''}">
+            <a th:href="@{/movimientos}">
+                <i class="bi bi-arrow-left-right"></i>Movimientos
+            </a>
+        </li>
+        <li th:classappend="${activePage == 'conteos' ? 'active' : ''}">
+            <a th:href="@{/conteos}">
+                <i class="bi bi-clipboard-check"></i>Conteos Físicos
+            </a>
+        </li>
+        <li th:classappend="${activePage == 'reportes' ? 'active' : ''}">
+            <a th:href="@{/reportes}">
+                <i class="bi bi-file-earmark-bar-graph"></i>Reportes
+            </a>
+        </li>
+        <!-- Solo visible para administradores -->
+        <li th:if="${session.usuarioLogueado != null and session.usuarioLogueado.rol == 'ADMIN'}" th:classappend="${activePage == 'usuarios' ? 'active' : ''}">
+            <a th:href="@{/usuarios}">
+                <i class="bi bi-people"></i>Gestionar Usuarios
+            </a>
+        </li>
+    </ul>
+</div>
+</html>
